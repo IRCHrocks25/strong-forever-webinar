@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Hidden Ceiling on Your Success — Free Live Webinar with Gordon Myers</title>
+<meta name="description" content="A free 90-minute live session with Resilience Mentor Gordon Myers. Find the blind spot quietly capping your success — and the frameworks to break through it." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#1A1613;
+    --bg-soft:#211C16;
+    --panel:#25201A;
+    --panel-2:#2C261E;
+    --line:rgba(237,229,213,0.10);
+    --line-strong:rgba(237,229,213,0.18);
+
+    --orange:#E2651D;
+    --orange-bright:#F07A2E;
+    --orange-deep:#BE4F16;
+    --orange-band:#DC6320;
+
+    --cream:#ECE5D4;
+    --ink:#BDB5A6;
+    --ink-strong:#E7E0D0;
+    --ink-dim:#8C8373;
+    --on-orange:#FCF8EF;
+    --on-orange-dim:#FBEFE0;
+
+    --maxw:1180px;
+    --pad:clamp(1.25rem,5vw,3rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Barlow","Helvetica Neue",Arial,sans-serif;
+    font-size:clamp(1.02rem,1.05vw,1.14rem);
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* fine grain overlay */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);position:relative;z-index:2;}
+
+  /* ---------- type roles ---------- */
+  .eyebrow{
+    font-family:"Oswald",sans-serif;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:.24em;
+    font-size:.78rem;
+    color:var(--orange);
+    display:inline-flex;align-items:center;gap:.85rem;
+    margin:0 0 1.4rem;
+  }
+  .eyebrow::before{
+    content:"";width:34px;height:2px;background:var(--orange);display:inline-block;
+  }
+  .eyebrow--center{justify-content:center;}
+
+  h1,h2,.display{
+    font-family:"Anton",Impact,sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    color:var(--cream);
+    line-height:.95;
+    letter-spacing:.005em;
+    margin:0;
+  }
+  h2{font-size:clamp(2.1rem,5.2vw,3.9rem);}
+  .lede{
+    font-size:clamp(1.12rem,1.8vw,1.42rem);
+    line-height:1.55;
+    color:var(--ink-strong);
+    font-weight:400;
+  }
+  .lede em{color:var(--orange-bright);font-style:italic;}
+  p{margin:0 0 1.2rem;}
+  strong{color:var(--ink-strong);font-weight:600;}
+  .orange-word{color:var(--orange-bright);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:"Oswald",sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.13em;
+    font-weight:600;
+    font-size:.92rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:1.05rem 1.9rem;
+    border:none;cursor:pointer;
+    transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+    text-align:center;
+  }
+  .btn--primary{
+    background:var(--orange);color:#1A1613;
+    box-shadow:0 12px 30px -12px rgba(226,101,29,.7);
+    animation:btnShake 3s ease-in-out infinite;
+  }
+  @keyframes btnShake{
+    0%, 86%, 100%{transform:translateX(0) rotate(0);}
+    88%{transform:translateX(-4px) rotate(-1deg);}
+    90%{transform:translateX(4px) rotate(1deg);}
+    92%{transform:translateX(-3px) rotate(-0.6deg);}
+    94%{transform:translateX(3px) rotate(0.6deg);}
+    96%{transform:translateX(-1px) rotate(0);}
+  }
+  .btn--primary:hover{background:var(--orange-bright);transform:translateY(-2px);animation-play-state:paused;}
+  .btn--ghost{
+    background:transparent;color:var(--orange-bright);
+    border:1.5px solid var(--orange);
+    padding:.7rem 1.3rem;font-size:.8rem;
+  }
+  .btn--ghost:hover{background:rgba(226,101,29,.12);}
+  .btn--big{padding:1.25rem 2.4rem;font-size:1.05rem;}
+  .btn:focus-visible{outline:3px solid var(--orange-bright);outline-offset:3px;}
+
+  /* ---------- logo ---------- */
+  .logo{display:inline-flex;align-items:center;}
+  .logo--foot img{height:45px;width:auto;display:block;}
+  .hero-logo{height:114px;width:auto;display:block;margin-bottom:2rem;}
+  @media (max-width:560px){.hero-logo{height:84px;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    display:flex;align-items:center;
+    min-height:clamp(560px,84vh,840px);
+    padding-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(4rem,9vw,7rem);
+    overflow:hidden;
+    background:#16120F url("https://res.cloudinary.com/dcuswyfur/image/upload/v1781202162/fdffdfd_ilrxqt.png") 70% center/cover no-repeat;
+  }
+  .hero::before{ /* legibility scrim + bottom blend */
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      linear-gradient(90deg, rgba(26,22,19,.96) 0%, rgba(26,22,19,.88) 34%, rgba(26,22,19,.45) 62%, rgba(26,22,19,.15) 100%),
+      linear-gradient(180deg, rgba(26,22,19,.50) 0%, transparent 26%, transparent 58%, var(--bg) 100%);
+  }
+  .hero .wrap{width:100%;max-width:none;padding-inline:clamp(1.25rem,3.5vw,3.5rem);}
+  .hero-grid{display:grid;grid-template-columns:1fr;align-items:center;}
+
+  .hero-copy{max-width:48rem;}
+  .hero h1{font-size:clamp(2rem,5.4vw,5rem);white-space:nowrap;margin-bottom:1.1rem;}
+  .hero h1 br{display:block;}
+  @media (max-width:560px){.hero h1{white-space:normal;font-size:clamp(2.2rem,9.5vw,3rem);}}
+  .hero-sub{font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--orange-bright);font-style:italic;line-height:1.3;margin:0 0 1.6rem;font-weight:500;}
+  .hero-desc{max-width:46ch;margin-bottom:1.8rem;color:var(--ink-strong);}
+
+  .meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:0;}
+  .meta span{
+    font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;
+    color:var(--ink-strong);background:var(--panel);border:1px solid var(--line-strong);
+    padding:.5rem .8rem;
+  }
+  .meta span.free{color:#1A1613;background:var(--orange);border-color:var(--orange);}
+
+  /* registration card */
+  .reg-card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-strong);
+    padding:clamp(1.6rem,3vw,2.4rem);
+    position:relative;z-index:3;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+  }
+  .reg-card .tag{
+    font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
+    color:var(--orange-bright);margin-bottom:.4rem;display:block;
+  }
+  .reg-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;color:var(--cream);font-size:1.9rem;line-height:1;margin:0 0 1.3rem;letter-spacing:.01em;}
+  .field{margin-bottom:.85rem;}
+  .field label{
+    font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;
+    color:var(--ink-dim);display:block;margin-bottom:.35rem;
+  }
+  .field input{
+    width:100%;padding:.85rem .9rem;background:#171310;border:1px solid var(--line-strong);
+    color:var(--cream);font-family:"Barlow",sans-serif;font-size:1rem;transition:border-color .15s ease;
+  }
+  .field input::placeholder{color:#6f665a;}
+  .field input:focus{outline:none;border-color:var(--orange);}
+  .reg-card .btn{width:100%;margin-top:.4rem;}
+  .reg-fine{font-size:.86rem;line-height:1.5;color:var(--ink-dim);margin:1rem 0 0;font-style:italic;}
+  .reg-when{font-family:"Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:var(--ink-strong);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);}
+  .reg-success{display:none;text-align:center;padding:1rem 0;}
+  .reg-success.show{display:block;}
+  .reg-success .check{font-family:"Anton",sans-serif;color:var(--orange-bright);font-size:2.6rem;line-height:1;margin-bottom:.6rem;}
+  .reg-success h3{margin-bottom:.5rem;}
+
+  /* ---------- sections ---------- */
+  section{position:relative;z-index:2;}
+  .band-rule{height:1px;background:var(--line);max-width:var(--maxw);margin:0 auto;}
+  .sec{padding-block:clamp(3.5rem,8vw,7rem);}
+  .sec-head{margin-bottom:2.4rem;}
+  .secno{font-family:"Oswald",sans-serif;color:var(--orange);font-weight:600;letter-spacing:.2em;font-size:.78rem;}
+
+  /* section 02 — golden glitter background */
+  #softskill{
+    position:relative;
+    background:#16120F url("https://res.cloudinary.com/dcuswyfur/image/upload/v1781202181/explosion-glitter-particle-dust-sparkles-golden-background_1_wzuklr.jpg") center center/cover no-repeat;
+  }
+  #softskill::before{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(22,18,15,.82) 16%, rgba(22,18,15,.80) 50%, rgba(22,18,15,.86) 84%, var(--bg) 100%);
+  }
+  #softskill > .wrap{position:relative;z-index:2;}
+
+  /* section 04 — golden glitter background */
+  #gordon{
+    position:relative;
+    background:#16120F url("https://res.cloudinary.com/dcuswyfur/image/upload/v1781202181/explosion-glitter-particle-dust-sparkles-golden-background_1_wzuklr.jpg") center center/cover no-repeat;
+  }
+  #gordon::before{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(22,18,15,.82) 16%, rgba(22,18,15,.80) 50%, rgba(22,18,15,.86) 84%, var(--bg) 100%);
+  }
+  #gordon > .wrap{position:relative;z-index:2;}
+
+  /* numbered problem list (sec 01) */
+  .prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:start;}
+  @media (max-width:860px){.prob-grid{grid-template-columns:1fr;}}
+  .swap-list{list-style:none;margin:0 0 0;padding:0;}
+  .swap-list li{padding:1.1rem 0;border-top:1px solid var(--line);font-size:1.08rem;line-height:1.5;color:var(--ink-strong);}
+  .swap-list li:first-child{border-top:none;}
+  .swap-list b{color:var(--orange-bright);font-weight:600;}
+
+  /* quote moments (signature) */
+  .quote{
+    padding-block:clamp(3rem,7vw,6rem);text-align:center;position:relative;
+    background:#16120F url("https://res.cloudinary.com/dcuswyfur/image/upload/v1781203395/dark-background-texture-black-gold-paint_e7v0hn.jpg") center center/cover no-repeat;
+  }
+  .quote::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(180deg, var(--bg) 0%, rgba(22,18,15,.62) 20%, rgba(22,18,15,.58) 55%, rgba(22,18,15,.70) 85%, var(--bg) 100%);
+  }
+  .quote .wrap{position:relative;z-index:1;}
+  .quote .mark{font-family:"Anton",sans-serif;color:var(--orange);font-size:4rem;line-height:.4;opacity:.5;}
+  .quote blockquote{
+    font-family:"Anton",sans-serif;text-transform:uppercase;color:var(--cream);
+    font-size:clamp(1.7rem,4vw,3rem);line-height:1.06;letter-spacing:.01em;
+    max-width:28ch;margin:1.2rem auto 1.4rem;font-weight:400;
+  }
+  .quote cite{font-family:"Oswald",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.24em;font-size:.78rem;color:var(--orange-bright);}
+
+  /* orange feature band */
+  .band{background:var(--orange-band);color:var(--on-orange);position:relative;z-index:2;}
+  .band-inner{display:grid;grid-template-columns:repeat(3,1fr);}
+  @media (max-width:760px){.band-inner{grid-template-columns:1fr;}}
+  .band-cell{padding:clamp(2.2rem,4vw,3.4rem) clamp(1.5rem,3vw,2.6rem);border-right:1px solid rgba(26,22,19,.18);}
+  .band-cell:last-child{border-right:none;}
+  @media (max-width:760px){.band-cell{border-right:none;border-bottom:1px solid rgba(26,22,19,.18);}.band-cell:last-child{border-bottom:none;}}
+  .band-num{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(2.8rem,6vw,4.4rem);line-height:.9;letter-spacing:.01em;}
+  .band-label{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;margin-top:.7rem;color:var(--on-orange-dim);}
+
+  /* walk-away — 2-column collapsible (sec 03) */
+  .walk2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,3.2rem);align-items:start;}
+  @media (max-width:760px){.walk2{grid-template-columns:1fr;gap:0;}}
+  .walk2 .col{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+  @media (max-width:760px){.walk2 .col:last-child{border-top:none;}}
+  .wk{border-bottom:1px solid var(--line);}
+  .wk > summary{
+    list-style:none;cursor:pointer;
+    display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+    padding:1.15rem 0;transition:color .15s ease;
+  }
+  .wk > summary::-webkit-details-marker{display:none;}
+  .wk .idx{font-family:"Anton",sans-serif;color:var(--orange);font-size:1.5rem;line-height:1;}
+  .wk .wk-title{font-family:"Oswald",sans-serif;font-weight:600;text-transform:none;color:var(--cream);font-size:1.1rem;line-height:1.25;letter-spacing:.005em;transition:color .15s ease;}
+  .wk .tog{font-family:"Oswald",sans-serif;font-weight:300;color:var(--orange);font-size:1.5rem;line-height:1;transition:transform .2s ease;}
+  .wk[open] .tog{transform:rotate(45deg);}
+  .wk[open] .wk-title,.wk > summary:hover .wk-title{color:var(--orange-bright);}
+  .wk .wk-body{padding:0 0 1.35rem 2.6rem;margin:0;color:var(--ink);}
+  @media (max-width:760px){.wk .wk-body{padding-left:0;}}
+  .wk > summary:focus-visible{outline:2px solid var(--orange-bright);outline-offset:3px;}
+
+  /* why gordon (sec 04) */
+  .why-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+  @media (max-width:880px){.why-grid{grid-template-columns:1fr;}}
+  .why-copy{max-width:62ch;}
+  .why-media{position:relative;}
+  .why-media img{
+    width:100%;height:100%;max-height:640px;object-fit:cover;display:block;
+    border:1px solid var(--line-strong);
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.85);
+  }
+  .why-media::after{ /* orange corner accent */
+    content:"";position:absolute;left:-14px;bottom:-14px;width:64px;height:64px;
+    border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);
+  }
+  @media (max-width:880px){.why-media{max-width:480px;}}
+  .pull{
+    font-family:"Barlow",sans-serif;font-style:italic;font-weight:500;color:var(--orange-bright);
+    font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.3;
+    border-left:3px solid var(--orange);padding:.3rem 0 .3rem 1.4rem;margin:1.6rem 0;
+  }
+  .pull cite{display:block;font-style:normal;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:var(--ink-dim);margin-top:.7rem;}
+
+  /* who is this for (sec 05) */
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2rem);}
+  @media (max-width:760px){.fit-grid{grid-template-columns:1fr;}}
+  .fit-card{background:var(--panel);border:1px solid var(--line-strong);padding:clamp(1.5rem,3vw,2.2rem);}
+  .fit-card.no{background:transparent;border-style:dashed;border-color:var(--line-strong);}
+  .fit-card h4{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;margin:0 0 1.2rem;color:var(--cream);display:flex;align-items:center;gap:.6rem;}
+  .fit-card.yes h4{color:var(--orange-bright);}
+  .fit-list{list-style:none;margin:0;padding:0;}
+  .fit-list li{position:relative;padding-left:1.7rem;margin-bottom:.95rem;line-height:1.5;}
+  .fit-list li::before{position:absolute;left:0;top:0;font-family:"Oswald",sans-serif;font-weight:700;}
+  .fit-card.yes .fit-list li::before{content:"→";color:var(--orange);}
+  .fit-card.no .fit-list li::before{content:"✕";color:var(--ink-dim);font-size:.85rem;top:2px;}
+
+  /* cost (sec 06) */
+  .cost{background:var(--bg-soft);}
+  .cost .body-narrow{max-width:60ch;}
+  .cost-line{font-family:"Anton",sans-serif;text-transform:uppercase;color:var(--cream);font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.1;margin:1.8rem 0;letter-spacing:.01em;}
+  .cost-line span{color:var(--orange-bright);}
+
+  /* final cta */
+  .final{
+    text-align:center;padding-block:clamp(4rem,9vw,8rem);position:relative;overflow:hidden;
+    background:#16120F url("https://res.cloudinary.com/dcuswyfur/image/upload/v1781203430/yellow-dust-explosion-black-background-abstract-backgrounds_a7qaws.jpg") center center/cover no-repeat;
+  }
+  .final::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(180deg, var(--bg) 0%, rgba(22,18,15,.72) 18%, rgba(22,18,15,.66) 50%, rgba(22,18,15,.78) 84%, var(--bg) 100%);
+  }
+  .final .wrap{position:relative;z-index:1;max-width:1180px;}
+  .final h2{font-size:clamp(2.3rem,5.8vw,5.4rem);margin-bottom:1.4rem;}
+  .final p{font-size:1.18rem;color:var(--ink-strong);max-width:72ch;margin-inline:auto;margin-bottom:2.2rem;}
+
+  /* faq */
+  .faq{max-width:780px;margin:0 auto;}
+  details{border-bottom:1px solid var(--line);}
+  details summary{
+    list-style:none;cursor:pointer;padding:1.4rem 2.5rem 1.4rem 0;position:relative;
+    font-family:"Oswald",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;
+    font-size:1.02rem;color:var(--cream);transition:color .15s ease;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary:hover{color:var(--orange-bright);}
+  details summary::after{content:"+";position:absolute;right:.2rem;top:1.2rem;font-family:"Oswald",sans-serif;color:var(--orange);font-size:1.5rem;font-weight:300;transition:transform .2s ease;}
+  details[open] summary::after{content:"–";}
+  details .faq-a{padding:0 0 1.5rem;color:var(--ink);max-width:64ch;}
+  details summary:focus-visible{outline:2px solid var(--orange-bright);outline-offset:2px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding-block:2.6rem;background:#15110E;}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;}
+  .foot-inner p{margin:0;font-size:.84rem;color:var(--ink-dim);font-family:"Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* inline cta row */
+  .cta-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2rem;}
+  .cta-note{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--ink-dim);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <img class="hero-logo" src="https://res.cloudinary.com/dcuswyfur/image/upload/v1781203226/Group_1_z2cbf5.png" alt="Gordon Myers" />
+      <h1>The Hidden Ceiling<br>on Your Success</h1>
+      <p class="hero-sub">And how to finally break through it.</p>
+      <p class="hero-desc">A free 90-minute live session with Resilience Mentor Gordon Myers, for high performers, leaders, and business owners who keep hitting the same wall, and are ready to look squarely at the one variable they can actually change: themselves.</p>
+      <div class="meta">
+        <span>[ Date ]</span>
+        <span>[ Time ]</span>
+        <span>90 Minutes</span>
+        <span>Live Online · Q&amp;A</span>
+        <span class="free">Replay for registrants</span>
+      </div>
+      <div class="cta-row" style="margin-top:1.9rem;">
+        <a href="#register" class="btn btn--primary btn--big">Save My Seat — It's Free</a>
+        <span class="cta-note">Free · 90 minutes live · Replay for every registrant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE 1 -->
+<section class="quote">
+  <div class="wrap reveal">
+    <div class="mark">“</div>
+    <blockquote>You cannot change what you refuse to see. And most people are very good at not seeing.</blockquote>
+    <cite>— Gordon Myers</cite>
+  </div>
+</section>
+
+<!-- 01 THE CEILING -->
+<section class="sec" id="ceiling">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">01</span> &nbsp; The Ceiling Nobody Talks About</span>
+      <h2>It looks like a skills problem.<br>It almost never is.</h2>
+    </div>
+    <div class="prob-grid">
+      <ul class="swap-list reveal">
+        <li>The professional who keeps hitting the same ceiling doesn't have a skills problem. They have a <b>blind-spot problem.</b></li>
+        <li>The leader who never hears bad news doesn't have a communication problem. They have a <b>self-awareness problem.</b></li>
+        <li>The owner who keeps losing good people isn't unlucky. They <b>can't see their own impact.</b></li>
+      </ul>
+      <div class="reveal">
+        <p>Careers and companies rarely stall at the level of skill. They stall at the level of self-awareness — when the unexamined shadow of the very strength that got you here quietly stops you from getting to the next place.</p>
+        <p><strong>You cannot fix what you cannot see. And most of us are remarkably good at not seeing.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-rule"></div>
+
+<!-- 02 NOT A SOFT SKILL -->
+<section class="sec" id="softskill">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">02</span> &nbsp; This Isn't a Soft Skill</span>
+      <h2>Self-awareness is the highest-leverage skill you have.</h2>
+    </div>
+    <div class="prob-grid">
+      <div class="reveal">
+        <p>Forget navel-gazing. Forget endless self-criticism. That's not this.</p>
+        <p>Real self-awareness is efficient. It's the practiced ability to see yourself clearly, without distortion, so you stop solving the wrong problems and start aiming at the ones that actually move your life and your business.</p>
+      </div>
+      <div class="reveal">
+        <p>It's the difference between driving with a clean windshield and a dirty one. <strong>Same road. Same car. Completely different outcome.</strong></p>
+        <p>It's also the cornerstone of the Strong Forever philosophy: every other form of growth — better decisions, stronger relationships, real resilience — is built on top of it. Get this one right, and everything else compounds.</p>
+      </div>
+    </div>
+    <div class="cta-row reveal">
+      <a href="#register" class="btn btn--primary">Save My Seat</a>
+      <span class="cta-note">Free · 90 minutes live · Replay included</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORANGE BAND (copy-supported facts) -->
+<section class="band">
+  <div class="wrap band-inner reveal">
+    <div class="band-cell">
+      <div class="band-num">Free</div>
+      <div class="band-label">No cost, no card</div>
+    </div>
+    <div class="band-cell">
+      <div class="band-num">90 Min</div>
+      <div class="band-label">Live online, including Q&amp;A</div>
+    </div>
+    <div class="band-cell">
+      <div class="band-num">Replay</div>
+      <div class="band-label">For every single registrant</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 WHAT YOU'LL WALK AWAY WITH -->
+<section class="sec" id="walkaway">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">03</span> &nbsp; What You'll Walk Away With</span>
+      <h2>Ninety focused minutes.<br>Frameworks you can use the same week.</h2>
+    </div>
+    <div class="walk2 reveal">
+      <div class="col">
+        <details class="wk">
+          <summary>
+            <span class="idx">01</span>
+            <span class="wk-title">See your real bottleneck, not your symptoms.</span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <p class="wk-body">Find the blind spot quietly compromising your decisions: the common denominator hiding inside your recurring frustrations.</p>
+        </details>
+        <details class="wk">
+          <summary>
+            <span class="idx">02</span>
+            <span class="wk-title">Stop letting old triggers run the show.</span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <p class="wk-body">Unmanaged triggers make decisions for you, using outdated information, before your rational brain gets a vote. Learn to create the half-second of pause that lets you respond instead of react.</p>
+        </details>
+        <details class="wk">
+          <summary>
+            <span class="idx">03</span>
+            <span class="wk-title">Rewrite the story that's capping your ambition.</span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <p class="wk-body">You won't act in ways that contradict the story you tell about yourself, and most people are running one that's decades out of date. Learn to find the contradictions and rewrite it using evidence, not affirmations.</p>
+        </details>
+      </div>
+      <div class="col">
+        <details class="wk">
+          <summary>
+            <span class="idx">04</span>
+            <span class="wk-title">Close the gap between what you mean and what lands.</span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <p class="wk-body">Your intentions are invisible. Your impact is what the world responds to. Learn to close the expensive distance between the two — with your team, your clients, and the people you love.</p>
+        </details>
+        <details class="wk">
+          <summary>
+            <span class="idx">05</span>
+            <span class="wk-title">Calibrate your strengths so they stop costing you.</span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <p class="wk-body">Every strength overused becomes a liability. Learn to deploy your best qualities with precision, so your decisiveness doesn't steamroll your team and your high standards don't strangle your projects.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WHY GORDON -->
+<section class="sec" id="gordon">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">04</span> &nbsp; Why Listen to Gordon</span>
+      <h2>Most people who teach this read about it.<br>Gordon lived it.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-copy">
+        <p>He grew up a "skolly" on the streets of Cape Town, and rewrote his own story from the ground up — through deliberate action and hard evidence, not wishful thinking.</p>
+        <p>Sixty-five years later, he's still doing it. He runs a multi-million-dollar business he can largely steer with his eyes open and his hands off: the kind of operation most people spend a lifetime chasing. And he's spent decades paying ruthless attention to people — what makes them rise, what quietly takes them down, and what everyone around them can see but they can't.</p>
+        <p>That's the difference. This isn't theory from someone who needs it to be true. It's the operating system of a man who built a life on it, and is still building. His style is exactly what you'd expect: direct, honest, occasionally funny, never soft.</p>
+        <div class="pull">
+          “Clear. Not harsh. Not soft. Clear.”
+          <cite>— Gordon Myers</cite>
+        </div>
+      </div>
+      <div class="why-media">
+        <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1781203046/ChatGPT_Image_11_Haz_2026_21_37_16_h5kbfu.png" alt="Gordon Myers" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 WHO THIS IS FOR -->
+<section class="sec" id="fit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">05</span> &nbsp; Who This Is For</span>
+      <h2>Make sure this is your room.</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card yes reveal">
+        <h4>This session is for you if…</h4>
+        <ul class="fit-list">
+          <li>You're a high performer, leader, or business owner who's tired of temporary fixes and wants to address root causes.</li>
+          <li>You suspect the thing holding you back isn't out there; it's something you can't quite see yet.</li>
+          <li>You're done with motivation and ready for accurate information about the one variable you can actually change: yourself.</li>
+        </ul>
+      </div>
+      <div class="fit-card no reveal">
+        <h4>It's not for you if…</h4>
+        <ul class="fit-list">
+          <li>You're after hype, affirmations, or a feel-good hour with no follow-through.</li>
+          <li>You'd rather keep blaming the market, the team, or the timing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 COST -->
+<section class="sec cost" id="cost">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="secno">06</span> &nbsp; The Real Cost of Not Seeing</span>
+      <h2>The blind spot doesn't announce itself.<br>It just quietly charges you.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-copy">
+        <p class="cost-line">Stalled income. <span>Lost people.</span> The same mistakes on repeat. Years spent solving the wrong problem with more effort.</p>
+        <p>The story you're running was written a long time ago. The only question is whether you'll keep paying for it, or finally read it back and rewrite the parts that are costing you.</p>
+        <p><strong>Ninety minutes. One seat. No cost but your attention.</strong></p>
+      </div>
+      <div class="why-media">
+        <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1781204003/ChatGPT_Image_11_Haz_2026_21_53_11_tkqnkx.png" alt="The hidden cost of the blind spot" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA + REGISTER -->
+<section class="final" id="register">
+  <div class="wrap reveal">
+    <span class="eyebrow eyebrow--center">Are you ready to keep your eyes open?</span>
+    <h2>The person who lives with open eyes<br>makes better decisions.</h2>
+    <p>They build better relationships. They lead more effectively. They grow more consistently — because they see themselves accurately enough to know what actually needs to change.</p>
+
+    <div class="reg-card" style="max-width:440px;margin:0 auto;text-align:left;">
+      <form class="reg-form" novalidate>
+        <span class="tag">Save my seat — it's free</span>
+        <h3>Claim your spot</h3>
+        <div class="field">
+          <label for="n2">First name</label>
+          <input id="n2" name="name" type="text" placeholder="Your first name" required />
+        </div>
+        <div class="field">
+          <label for="e2">Email address</label>
+          <input id="e2" name="email" type="email" placeholder="you@email.com" required />
+        </div>
+        <button type="submit" class="btn btn--primary">Save My Seat — It's Free</button>
+        <p class="reg-fine">No cost, no card. Every registrant gets the replay.</p>
+        <p class="reg-when">[ Date ] &nbsp;·&nbsp; [ Time ] &nbsp;·&nbsp; 90 minutes live</p>
+      </form>
+      <div class="reg-success">
+        <div class="check">✓</div>
+        <h3>You're in.</h3>
+        <p class="reg-fine">Check your inbox for the link and calendar invite. See you live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;">
+      <span class="eyebrow eyebrow--center">Quick Answers</span>
+      <h2>Before you register.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Is it really free?</summary>
+        <div class="faq-a">Yes. No cost, no card. Gordon built Strong Forever to give back. This is the front door.</div>
+      </details>
+      <details>
+        <summary>What if I can't make it live?</summary>
+        <div class="faq-a">Register anyway — every registrant gets the replay. But the live Q&amp;A is where the real value is, so come if you can.</div>
+      </details>
+      <details>
+        <summary>How long is it?</summary>
+        <div class="faq-a">90 minutes, including live Q&amp;A.</div>
+      </details>
+      <details>
+        <summary>Is this another motivation seminar?</summary>
+        <div class="faq-a">No. It's accurate information about the one thing you can actually change. You'll leave with frameworks, not a sugar high.</div>
+      </details>
+    </div>
+    <div class="cta-row reveal" style="justify-content:center;margin-top:2.6rem;">
+      <a href="#register" class="btn btn--primary btn--big">Save My Seat — It's Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <a class="logo logo--foot" href="#top" aria-label="Gordon Myers — Strong Forever, home"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1781203226/Group_1_z2cbf5.png" alt="Gordon Myers" /></a>
+    <p>Strong Forever · Resilience Mentoring · © 2026</p>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
+  // registration form handling (in-memory demo — wire to your webinar/email platform)
+  document.querySelectorAll('.reg-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = form.querySelector('input[name="name"]');
+      var email = form.querySelector('input[name="email"]');
+      var ok = true;
+      [name,email].forEach(function(inp){
+        if(!inp.value.trim() || (inp.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value))){
+          inp.style.borderColor = '#E2651D'; ok = false;
+        } else { inp.style.borderColor = ''; }
+      });
+      if(!ok) return;
+      // TODO: POST to your registration endpoint (GHL / webinar platform) here.
+      var card = form.closest('.reg-card');
+      form.style.display = 'none';
+      card.querySelector('.reg-success').classList.add('show');
+    });
+  });
+</script>
+</body>
+</html>
